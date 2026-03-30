@@ -1,0 +1,389 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* 헤더 스타일 */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.95;
+}
+
+/* 메인 컨텐츠 */
+main {
+    padding: 40px;
+}
+
+/* 입력 섹션 */
+.input-section {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 1em;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    background-color: white;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+.input-field::placeholder {
+    color: #999;
+}
+
+.example-hint {
+    margin-top: 8px;
+    padding: 12px 15px;
+    background-color: #e8f0ff;
+    border-left: 4px solid #667eea;
+    color: #667eea;
+    font-size: 0.9em;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* 계산 버튼 */
+.calculate-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    margin-top: 10px;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.calculate-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* 결과 섹션 */
+.results-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.result-card {
+    background: white;
+    border: 2px solid #e8eef7;
+    border-radius: 12px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.result-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    transform: translateY(-8px);
+    border-color: #667eea;
+}
+
+.result-card h3 {
+    color: #333;
+    margin-bottom: 18px;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.result-content {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    padding: 20px;
+    border-radius: 8px;
+    font-size: 1.05em;
+    color: #333;
+    word-break: break-word;
+    line-height: 1.8;
+    border-left: 4px solid #667eea;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* KaTeX 수식 스타일링 */
+.result-content .katex {
+    font-size: 1.1em;
+    color: #000 !important;
+}
+
+.result-content .katex-display {
+    margin: 0;
+    color: #000 !important;
+}
+
+/* KaTeX 모든 요소에 검은색 적용 */
+.result-content .katex * {
+    color: #000 !important;
+}
+
+/* 카드 타입별 스타일 */
+.derivative-card {
+    border-color: #ffe0e0;
+}
+
+.derivative-card:hover {
+    border-color: #ff6b6b;
+}
+
+.derivative-card .result-content {
+    border-left-color: #ff6b6b;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%);
+}
+
+.derivative-card .result-content .katex,
+.derivative-card .result-content .katex * {
+    color: #000 !important;
+}
+
+.integral-card {
+    border-color: #e0f2f1;
+}
+
+.integral-card:hover {
+    border-color: #4ecdc4;
+}
+
+.integral-card .result-content {
+    border-left-color: #4ecdc4;
+    background: linear-gradient(135deg, #f0fffe 0%, #e0f2f1 100%);
+}
+
+.integral-card .result-content .katex,
+.integral-card .result-content .katex * {
+    color: #000 !important;
+}
+
+/* 수학 기호 표기법 (수식 설명) */
+.mathematical-notation {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    font-size: 0.95em;
+    border-left: 3px solid #ddd;
+}
+
+.mathematical-notation .katex {
+    font-size: 1em;
+    color: #000 !important;
+}
+
+.mathematical-notation .katex * {
+    color: #000 !important;
+}
+
+/* 오류 메시지 */
+.error-message {
+    margin-top: 30px;
+    padding: 18px;
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    border-left: 5px solid #f44336;
+    border-radius: 8px;
+    color: #c62828;
+    display: none;
+    font-weight: 500;
+    font-size: 1em;
+}
+
+.error-message.show {
+    display: block;
+    animation: slideDown 0.3s ease-out;
+}
+
+/* 푸터 */
+footer {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    border-top: 2px solid #e0e0e0;
+    font-size: 0.9em;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .input-section {
+        padding: 20px;
+    }
+
+    .result-card {
+        padding: 18px;
+    }
+
+    .result-content {
+        padding: 15px;
+        font-size: 0.95em;
+    }
+
+    .results-section {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .result-card h3 {
+        font-size: 1.05em;
+        margin-bottom: 15px;
+    }
+}
+
+/* 로딩 애니메이션 */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-card {
+    animation: slideIn 0.4s ease-out;
+}
+
+/* 접근성 개선 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* 다크 모드 미디어 쿼리 (옵션) */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .container {
+        background-color: #0f3460;
+        color: #e0e0e0;
+    }
+
+    .result-card {
+        background: #1a1a2e;
+        border-color: #16213e;
+        color: #e0e0e0;
+    }
+
+    .result-card h3 {
+        color: #e0e0e0;
+    }
+
+    .result-content {
+        background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+        color: #e0e0e0;
+    }
+
+    .result-content .katex,
+    .result-content .katex * {
+        color: #000 !important;
+    }
+
+    .input-field {
+        background-color: #16213e;
+        color: #e0e0e0;
+        border-color: #16213e;
+    }
+
+    .input-field::placeholder {
+        color: #999;
+    }
+
+    .error-message {
+        background: linear-gradient(135deg, #8b0000 0%, #a00000 100%);
+    }
+}
+

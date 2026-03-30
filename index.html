@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미적분 계산기</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Math.js 라이브러리 CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+    <!-- KaTeX 라이브러리 (수학 식 렌더링) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 미적분 계산기</h1>
+            <p>수학 식을 입력하여 미분과 적분 결과를 확인하세요</p>
+        </header>
+
+        <main>
+            <!-- 입력 섹션 -->
+            <section class="input-section">
+                <div class="form-group">
+                    <label for="expression">수학 식 입력:</label>
+                    <input 
+                        type="text" 
+                        id="expression" 
+                        placeholder="예: x^2 + 3*x + 2"
+                        class="input-field"
+                    >
+                    <div class="example-hint">
+                        💡 예시: x^2, sin(x), exp(x), x^3 + 2*x
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="variable">변수 선택:</label>
+                    <select id="variable" class="input-field">
+                        <option value="x">x</option>
+                        <option value="y">y</option>
+                        <option value="t">t</option>
+                    </select>
+                </div>
+
+                <button id="calculate-btn" class="calculate-btn">계산하기</button>
+            </section>
+
+            <!-- 결과 섹션 -->
+            <section class="results-section">
+                <!-- 입력한 식 표시 -->
+                <div class="result-card">
+                    <h3>📝 입력한 식</h3>
+                    <div class="result-content" id="input-result">
+                        식을 입력하면 여기에 표시됩니다
+                    </div>
+                </div>
+
+                <!-- 원함수 표시 -->
+                <div class="result-card">
+                    <h3>🔵 원함수</h3>
+                    <div class="result-content" id="function-result">
+                        계산 중...
+                    </div>
+                </div>
+
+                <!-- 미분 결과 -->
+                <div class="result-card derivative-card">
+                    <h3>📉 1차 미분</h3>
+                    <div class="result-content" id="derivative-result">
+                        계산 중...
+                    </div>
+                    <div class="mathematical-notation" id="derivative-notation"></div>
+                </div>
+
+                <!-- 적분 결과 -->
+                <div class="result-card integral-card">
+                    <h3>📈 부정적분 (+ C)</h3>
+                    <div class="result-content" id="integral-result">
+                        계산 중...
+                    </div>
+                    <div class="mathematical-notation" id="integral-notation"></div>
+                </div>
+
+                <!-- 고차 미분 -->
+                <div class="result-card">
+                    <h3>📊 2차 미분</h3>
+                    <div class="result-content" id="second-derivative-result">
+                        계산 중...
+                    </div>
+                </div>
+            </section>
+
+            <!-- 오류 메시지 -->
+            <div id="error-message" class="error-message"></div>
+        </main>
+
+        <footer>
+            <p>© 2024 미적분 계산기 | Math.js를 사용하여 구현됨</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
